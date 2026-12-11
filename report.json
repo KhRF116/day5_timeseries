@@ -1,0 +1,60 @@
+{
+  "author": "Расим",
+  "email": "texno1st@gmail.com",
+  "seed": 42,
+  "source": "synthetic (daily+weekly+trend+noise), 2025-01-01.., hourly",
+  "n_points": 2880,
+  "period": "2025-01-01 00:00:00 — 2025-04-30 23:00:00",
+  "frequency": "1H",
+  "units": "arbitrary (synthetic)",
+  "missing_handling": "resample mean + time-interpolate limit=3, then dropna",
+  "split": {
+    "train": "[0, 2015) = 70%",
+    "validation": "[2015, 2448) = 15%",
+    "test": "[2448, 2880) = 15%"
+  },
+  "window": 48,
+  "horizon": 1,
+  "scaler": "StandardScaler fit on train only (mean/std)",
+  "best_model": {
+    "run": "LSTM-l2",
+    "cell": "lstm",
+    "hidden": 32,
+    "layers": 2,
+    "dropout": 0.1,
+    "lr": 0.001,
+    "best_epoch": 16,
+    "val_MAE": 2.3718
+  },
+  "test_metrics": {
+    "MAE": 3.3794,
+    "RMSE": 5.1294,
+    "baseline_last_value_MAE": 3.512,
+    "baseline_last_value_RMSE": 5.8039
+  },
+  "anomaly": {
+    "rule": "|value - train_median| / (1.4826*MAD) > 3.5",
+    "train_positive_rate": 0.0015,
+    "metrics": {
+      "TP": 3,
+      "FP": 429,
+      "TN": 0,
+      "FN": 0,
+      "threshold": 0.1,
+      "precision": 0.0069,
+      "recall": 1.0,
+      "F1": 0.0138
+    }
+  },
+  "files": [
+    "series.csv",
+    "series_overview.png",
+    "learning_curves.png",
+    "test_forecast.png",
+    "experiments.csv",
+    "best_model.pt",
+    "anomaly_classifier.pt",
+    "report.json",
+    "REPORT.md"
+  ]
+}
